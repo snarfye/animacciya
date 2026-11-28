@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #101018;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.scene {
+    position: relative;
+    width: 90vw;
+    max-width: 600px;
+    aspect-ratio: 2 / 1;
+}
+
+.sun, .moon {
+    position: absolute;
+    width: 30%;
+    aspect-ratio: 1 / 1;
+    top: 20%;
+    left: 35%;
+    border-radius: 50%;
+}
+
+.sun {
+    background-color: #ffab43;
+    box-shadow: 0 0 45px 12px #ff743a66;
+}
+
+.moon {
+    background-color: #80b7e5;
+    animation: eclipse 7s ease-in-out infinite;
+}
+
+
+.crater {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #568dbd;
+}
+
+.crater1 {
+    width: 24%;
+    height: 24%;
+    top: 18%;
+    left: 22%;
+}
+
+.crater2 {
+    width: 15%;
+    height: 15%;
+    top: 30%;
+    right: 15%;
+}
+
+.crater3 {
+    width: 30%;
+    height: 30%;
+    bottom: 16%;
+    right: 24%;
+}
+
+.crater4 {
+    width: 10%;
+    height: 10%;
+    bottom: 28%;
+    left: 13%;
+}
+
+
+@keyframes eclipse {
+    0%, 100% {
+        transform: translateX(-115%);
+    }
+    25%, 30% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(115%);
+    }
+    70%, 75% {
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moon {
+        animation: none;
+        transform: translateX(15%);
+    }
+}
